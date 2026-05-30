@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>SyncUp Real-Time Chat</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background-color: #111827;
+            color: #f3f4f6;
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 300px;
+            background-color: #1f2937;
+            padding: 20px;
+            border-right: 1px solid #374151;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #030712;
+        }
+
+        header {
+            background-color: #1f2937;
+            padding: 15px;
+            border-bottom: 1px solid #374151;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .user-btn {
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            background-color: #374151;
+            border: none;
+            border-left: 4px solid transparent;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .user-btn:hover {
+                background-color: #4b5563;
+            }
+
+        .active-user {
+            border-left-color: #3b82f6;
+            background-color: #4b5563 !important;
+        }
+
+        #chatWindow {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg-box {
+            padding: 12px;
+            background-color: #1f2937;
+            border-radius: 8px;
+            max-width: 70%;
+            border: 1px solid #374151;
+            align-self: flex-start;
+        }
+
+        .msg-user {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: #9ca3af;
+            float: right;
+            margin-top: 5px;
+            margin-left: 10px;
+        }
+
+        .input-area {
+            padding: 15px;
+            background-color: #1f2937;
+            border-top: 1px solid #374151;
+            display: flex;
+            gap: 10px;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 12px;
+            background-color: #4b5563;
+            border: 1px solid #4b5563;
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+        }
+
+            #messageInput:disabled, #sendBtn:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+
+        #sendBtn {
+            background-color: #2563eb;
+            color: white;
+            padding: 0 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+    </style>
+    <script src="/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <h2 style="color: #60a5fa; margin-top: 0; font-size: 1.4rem;">SyncUp İstifadəçiləri</h2>
+        <p style="color: #9ca3af; font-size: 0.85rem; margin: 0 0 10px 0;">Zəhmət olmasa hesab seçin:</p>
+
+        <button onclick="selectUser('6c8b9a32-1234-4567-abcd-ef1234567890', 'Əli Məmmədov')" id="btn-ali" class="user-btn">
+            <strong>Əli Məmmədov</strong><br><small style="color:#9ca3af">ID: user-ali-123</small>
+        </button>
+        <button onclick="selectUser('9f8e7d6c-5678-1234-bcde-f0123456789a', 'Vəli Əliyev')" id="btn-veli" class="user-btn">
+            <strong>Vəli Əliyev</strong><br><small style="color:#9ca3af">ID: user-veli-456</small>
+        </button>
+
+        <div style="margin-top: auto; background:#030712; padding: 12px; border-radius:6px; font-size:13px; border: 1px solid #374151;">
+            Cari Hesab: <span id="currentUserName" style="color:#4ade80; font-weight:bold;">Seçilməyib</span>
+        </div>
+    </div>
+    <div class="chat-area">
+        <header>💬 SyncUp Ümumi Çat Otağı</header>
+        <div id="chatWindow"></div>
+        <div class="input-area">
+            <input id="messageInput" type="text" disabled placeholder="Sistemə qoşulur...">
+            <button id="sendBtn" disabled>Göndər</button>
+        </div>
+    </div>
+
+    <script>
+        const chatWindow = document.getElementById("chatWindow");
+        const messageInput = document.getElementById("messageInput");
+        const sendBtn = document.getElementById("sendBtn");
+
+        const API_URL = window.location.origin; // Avtomatik olaraq https://localhost:7144
+        let currentSenderId = null;
+        let isConnected = false;
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl(`${API_URL}/chathub`)
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("ReceiveMessage", (user, text, time) => {
+            appendMessage(user, text, time);
+        });
+
+        connection.start()
+            .then(() => {
+                console.log("SignalR-a uğurlu qoşulma baş verdi!");
+                isConnected = true;
+                messageInput.placeholder = "Öncə sol paneldən istifadəçi seçin...";
+            })
+            .catch(err => {
+                console.error("SignalR Qoşulma Xətası: ", err);
+                messageInput.placeholder = "Qoşulma xətası!";
+            });
+
+        function selectUser(id, name) {
+            currentSenderId = id;
+            document.getElementById("currentUserName").innerText = name;
+            if (isConnected) {
+                messageInput.disabled = false;
+                sendBtn.disabled = false;
+                messageInput.placeholder = `${name} olaraq mesaj yazın...`;
+                messageInput.focus();
+            }
+            document.getElementById("btn-ali").classList.remove("active-user");
+            document.getElementById("btn-veli").classList.remove("active-user");
+            const targetBtn = document.getElementById(id === 'user-ali-123' ? 'btn-ali' : 'btn-veli');
+            if (targetBtn) targetBtn.classList.add("active-user");
+        }
+
+        function appendMessage(user, text, time) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "msg-box";
+
+            const userSpan = document.createElement("span");
+            userSpan.className = "msg-user";
+            userSpan.innerText = user + ": ";
+
+            const textSpan = document.createElement("span");
+            textSpan.innerText = text;
+
+            const timeSpan = document.createElement("span");
+            timeSpan.className = "msg-time";
+            timeSpan.innerText = time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            msgDiv.appendChild(userSpan);
+            msgDiv.appendChild(textSpan);
+            msgDiv.appendChild(timeSpan);
+
+            chatWindow.appendChild(msgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function loadOldMessages() {
+            fetch(`${API_URL}/api/messages`)
+                .then(res => {
+                    if (!res.ok) throw new Error("API xətası");
+                    return res.json();
+                })
+                .then(messages => {
+                    chatWindow.innerHTML = "";
+                    messages.forEach(m => appendMessage(m.user || m.User, m.text || m.Text, m.timestamp || m.Timestamp));
+                })
+                .catch(err => console.error("Köhnə mesajlar yüklənmədi:", err));
+        }
+
+        sendBtn.addEventListener("click", () => {
+            const text = messageInput.value.trim();
+            if (text && currentSenderId && isConnected) {
+                connection.invoke("SendMessage", currentSenderId, text)
+                    .then(() => {
+                        messageInput.value = "";
+                    })
+                    .catch(err => console.error("Göndərmə xətası:", err));
+            }
+        });
+
+        messageInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendBtn.click();
+        });
+    </script>
+</body>
+</html>
+
+

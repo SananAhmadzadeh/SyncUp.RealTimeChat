@@ -1,0 +1,16 @@
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\bin\Debug\net10.0\SyncUp.DataAccess.deps.json
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\bin\Debug\net10.0\SyncUp.DataAccess.dll
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\bin\Debug\net10.0\SyncUp.DataAccess.pdb
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\bin\Debug\net10.0\SyncUp.Entities.dll
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\bin\Debug\net10.0\SyncUp.Entities.pdb
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.csproj.AssemblyReference.cache
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.AssemblyInfoInputs.cache
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.AssemblyInfo.cs
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.sourcelink.json
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.D.836B0CBF.Up2Date
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.dll
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\refint\SyncUp.DataAccess.dll
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\SyncUp.DataAccess.pdb
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.DataAccess\obj\Debug\net10.0\ref\SyncUp.DataAccess.dll

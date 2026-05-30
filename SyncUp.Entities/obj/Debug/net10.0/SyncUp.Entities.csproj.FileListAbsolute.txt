@@ -1,0 +1,13 @@
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\bin\Debug\net10.0\SyncUp.Entities.deps.json
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\bin\Debug\net10.0\SyncUp.Entities.dll
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\bin\Debug\net10.0\SyncUp.Entities.pdb
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.csproj.AssemblyReference.cache
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.AssemblyInfoInputs.cache
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.AssemblyInfo.cs
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.csproj.CoreCompileInputs.cache
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.sourcelink.json
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.dll
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\refint\SyncUp.Entities.dll
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\SyncUp.Entities.pdb
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.Entities\obj\Debug\net10.0\ref\SyncUp.Entities.dll

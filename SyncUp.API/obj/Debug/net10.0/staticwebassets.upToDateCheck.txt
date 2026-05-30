@@ -1,0 +1,4 @@
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.API\wwwroot\lib\microsoft\signalr\dist\browser\signalr.js
+C:\Users\geniu\Desktop\SyncUpSolution\SyncUp.API\wwwroot\index.html
+wwwroot\index.html
+wwwroot\lib\microsoft\signalr\dist\browser\signalr.js

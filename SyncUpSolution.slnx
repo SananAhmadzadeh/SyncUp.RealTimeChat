@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SyncUp.API/SyncUp.API.csproj" />
+  <Project Path="SyncUp.Business/SyncUp.Business.csproj" />
+  <Project Path="SyncUp.DataAccess/SyncUp.DataAccess.csproj" />
+  <Project Path="SyncUp.Entities/SyncUp.Entities.csproj" />
+</Solution>
